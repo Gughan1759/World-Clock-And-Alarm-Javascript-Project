@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>World Clock and Alarm</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<nav><button data-tab="clock">Clock</button><button data-tab="world">World</button><button data-tab="alarm">Alarms</button>
+<select id="theme" aria-label="Theme"><option value="neon">Neon</option><option value="light">Light</option><option value="night">Night</option></select></nav>
+<div id="notice" role="status"></div>
+<main>
+<section id="clock"><svg id="dial" viewBox="-100 -100 200 200" role="img" aria-label="Analog clock"><circle r="96"/><g id="marks"></g><line id="h" class="hand" y2="-48"/><line id="m" class="hand" y2="-72"/><line id="s" class="hand" y1="14" y2="-82"/><circle r="4" class="pin"/></svg>
+<div id="digital"></div><div id="date"></div><p><button id="fmt">12/24 hour</button> <button id="full">Desk mode (F)</button></p></section>
+<section id="world"><p><select id="pick" aria-label="City"></select> <button id="add">Add city</button></p><ul id="cities"></ul><h2>Meeting strip</h2><p>The next 24 hours. Filled cells are 9:00 to 17:00 local time.</p><div class="scroll"><table id="strip"></table></div></section>
+<section id="alarm"><form id="form"><input type="time" id="time" required aria-label="Time"><input id="label" placeholder="Label" maxlength="40" aria-label="Label"><select id="sound" aria-label="Sound"><option value="bell">Bell</option><option value="beep">Beep</option><option value="chime">Chime</option></select><fieldset id="days"><legend>Repeat on</legend></fieldset><button id="save">Add alarm</button></form><ul id="alarms"></ul><p>Alarms ring only while this page is open.</p></section>
+</main>
+<div id="ring" role="alertdialog" aria-modal="true" aria-labelledby="rt" hidden><h1 id="rt"></h1><p id="rl"></p><p><button data-snooze="5">Snooze 5 min</button> <button data-snooze="10">Snooze 10 min</button> <button id="dismiss">Dismiss</button></p></div>
+<script src="js/cities.js"></script><script src="js/app.js"></script></body></html>
